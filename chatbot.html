@@ -16,14 +16,27 @@
     function ChatInput() {
       return (
         <>
-          <input></input>
+          <input placeholder="Send a message to bot" size="30" />
           <button>Send</button>
         </>
       );
     }
+
+    function ChatMessage({ message }) {
+      return (
+        <div>
+          {message}
+          <img src="./public/robot.png" width="50px" />
+        </div>
+      );
+    }
+
     const app = (
       <>
         <ChatInput />
+        <ChatMessage message="hello" />
+        <ChatMessage message="buy" />
+        <ChatMessage message="what?" />
       </>
     );
     const container = document.querySelector('.js-container');
