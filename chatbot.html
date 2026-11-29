@@ -22,13 +22,13 @@
       );
     }
 
-    function ChatMessage({ message, sender }) {
+    function ChatMessage({ text, sender }) {
       return (
         <div>
           {sender === 'robot' && (
             <img src="./public/robot.png" width="50px" />
           )}
-          {message}
+          {text}
           {sender !== 'robot' && (
             <img src="./public/user.png" width="50px" />
           )}
@@ -36,14 +36,55 @@
       );
     }
 
-    function App() {
+    function ChatMessages() {
+      const messages = [
+        {
+          id: 1,
+          text: 'hello',
+          sender: 'user'
+        },
+        {
+          id: 2,
+          text: 'bye',
+          sender: 'robot'
+        },
+        {
+          id: 3,
+          text: 'what?',
+          sender: 'user'
+        },
+        {
+          id: 4,
+          text: 'that!',
+          sender: 'robot'
+        },
+      ];
+
       return (
         <>
           <ChatInput />
-          <ChatMessage message="hello" sender="user" />
-          <ChatMessage message="bye" sender="robot" />
-          <ChatMessage message="what?" sender="user" />
-          <ChatMessage message="that!" sender="robot" />
+          {
+            messages.map((message) => {
+              return (
+                <ChatMessage
+                  text={message.text}
+                  sender={message.sender}
+                  key={message.id}
+                />
+              );
+            })
+          }
+        </>
+      );
+    }
+
+    function App() {
+
+
+      return (
+        <>
+          <ChatInput />
+          <ChatMessages />
         </>
       );
     }
