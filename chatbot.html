@@ -14,7 +14,7 @@
   <script src="https://unpkg.com/supersimpledev/babel.js"></script>
   <script type="text/babel">
 
-    function ChatInput({ messages, setMessages }) {
+    function ChatInput({ onSend }) {
       const [inputText, setInputText] = React.useState('');
 
       function handleInputOnChange(event) {
@@ -22,14 +22,8 @@
       }
 
       function handleButtonOnClick(event) {
-        setMessages([
-          ...messages,
-          {
-            id: crypto.randomUUID(),
-            text: inputText,
-            sender: 'user',
-          }
-        ]);
+        onSend(inputText);
+        setInputText('');
       }
 
       return (
@@ -37,6 +31,7 @@
           <input
             placeholder="Send a message to bot"
             size="30"
+            value={inputText}
             onChange={handleInputOnChange}
           />
           <button
@@ -80,9 +75,22 @@
 
     function App() {
       const [messages, setMessages] = React.useState([]);
+
+      // read more about about 'functional state update'
+      function handleOnSend(text) {
+        console.log('trying to save text', text);
+        setMessages(previous => [
+          ...previous,
+          {
+            id: crypto.randomUUID(),
+            text: text,
+            sender: 'user',
+          }
+        ])
+      }
       return (
         <>
-          <ChatInput messages={messages} setMessages={setMessages} />
+          <ChatInput onSend={handleOnSend} />
           <ChatMessages messages={messages} />
         </>
       );
