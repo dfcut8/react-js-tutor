@@ -10,6 +10,7 @@
 
   <script src="https://unpkg.com/supersimpledev/react.js"></script>
   <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
 
   <script src="https://unpkg.com/supersimpledev/babel.js"></script>
   <script type="text/babel">
@@ -78,13 +79,26 @@
 
       // read more about about 'functional state update'
       function handleOnSend(text) {
-        console.log('trying to save text', text);
+
+        // update messages with new question
         setMessages(previous => [
           ...previous,
           {
             id: crypto.randomUUID(),
             text: text,
             sender: 'user',
+          }
+        ])
+
+        // handle the response
+        const response = Chatbot.getResponse(text);
+        console.log(response);
+        setMessages(previous => [
+          ...previous,
+          {
+            id: crypto.randomUUID(),
+            text: response,
+            sender: 'robot',
           }
         ])
       }
