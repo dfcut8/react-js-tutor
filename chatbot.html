@@ -3,6 +3,76 @@
 
 <head>
   <title>Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0px;
+    }
+
+    .send-button {
+      background-color: rgb(25, 135, 84);
+      color: white;
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .chat-input {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border-width: 1px;
+      font-size: 15px;
+      flex-grow: 1;
+    }
+
+    .chat-input-container {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 100vh;
+    }
+
+    .chat-message-user {
+      display: flex;
+      justify-content: end;
+      align-items: start;
+    }
+
+    .chat-message-robot {
+      display: flex;
+      justify-content: start;
+      align-items: start;
+    }
+
+    .chat-message-text {
+      background-color: rgb(238, 238, 238);
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-right: 10px;
+      margin-left: 10px;
+      margin-bottom: 20px;
+      max-width: 300px;
+    }
+
+    .chat-message-profile {
+      width: 45px;
+    }
+
+    .chat-messages-container {
+      margin-top: 10px;
+      flex-grow: 1;
+    }
+  </style>
 </head>
 
 <body>
@@ -14,6 +84,12 @@
 
   <script src="https://unpkg.com/supersimpledev/babel.js"></script>
   <script type="text/babel">
+
+    function MessageCount({ messages }) {
+      return (
+        <div>{messages.length}</div>
+      );
+    }
 
     function ChatInput({ onSend }) {
       const [inputText, setInputText] = React.useState('');
@@ -28,29 +104,36 @@
       }
 
       return (
-        <>
+        <div className="chat-input-container">
           <input
             placeholder="Send a message to bot"
-            size="30"
             value={inputText}
             onChange={handleInputOnChange}
+            className="chat-input"
           />
           <button
             onClick={handleButtonOnClick}
+            className="send-button"
           >Send</button>
-        </>
+        </div>
       );
     }
 
     function ChatMessage({ text, sender }) {
       return (
-        <div>
+        <div
+          className={
+            sender === 'robot'
+              ? 'chat-message-robot'
+              : 'chat-message-user'
+          }
+        >
           {sender === 'robot' && (
-            <img src="./public/robot.png" width="50px" />
+            <img src="./public/robot.png" className="chat-message-profile" />
           )}
-          {text}
+          <div className="chat-message-text">{text}</div>
           {sender !== 'robot' && (
-            <img src="./public/user.png" width="50px" />
+            <img src="./public/user.png" className="chat-message-profile" />
           )}
         </div>
       );
@@ -58,7 +141,7 @@
 
     function ChatMessages({ messages }) {
       return (
-        <>
+        <div className="chat-messages-container">
           {
             messages.map((message) => {
               return (
@@ -70,7 +153,7 @@
               );
             })
           }
-        </>
+        </div>
       );
     }
 
@@ -103,10 +186,12 @@
         ])
       }
       return (
-        <>
-          <ChatInput onSend={handleOnSend} />
+        <div className="app-container">
+
           <ChatMessages messages={messages} />
-        </>
+          <ChatInput onSend={handleOnSend} />
+          <MessageCount messages={messages} />
+        </div>
       );
     }
 
