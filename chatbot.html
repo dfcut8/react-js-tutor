@@ -170,7 +170,7 @@
       const [messages, setMessages] = React.useState([]);
 
       // read more about about 'functional state update'
-      function handleOnSend(text) {
+      async function handleOnSend(text) {
 
         // update messages with new question
         setMessages(previous => [
@@ -182,17 +182,32 @@
           }
         ])
 
+        const newMessages = [
+          ...messages
+        ]
+
         // handle the response
-        const response = Chatbot.getResponse(text);
-        console.log(response);
         setMessages(previous => [
           ...previous,
           {
             id: crypto.randomUUID(),
-            text: response,
+            text: 'loading...',
             sender: 'robot',
           }
         ])
+        const response = await Chatbot.getResponseAsync(text);
+        setMessages(previous => {
+          const temp = [...previous];
+          temp.pop();
+          return [
+            ...temp,
+            {
+              id: crypto.randomUUID(),
+              text: response,
+              sender: 'robot',
+            }
+          ]
+        });
       }
       return (
         <div className="app-container">
