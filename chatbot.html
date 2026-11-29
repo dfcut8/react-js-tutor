@@ -71,6 +71,8 @@
     .chat-messages-container {
       margin-top: 10px;
       flex-grow: 1;
+      overflow: scroll;
+      scrollbar-width: none;
     }
   </style>
 </head>
@@ -140,8 +142,15 @@
     }
 
     function ChatMessages({ messages }) {
+      const chatMessagesRef = React.useRef(null);
+      React.useEffect(() => {
+        const c = chatMessagesRef.current;
+        if (c) {
+          c.scrollTop = c.scrollHeight;
+        }
+      }, [messages]);
       return (
-        <div className="chat-messages-container">
+        <div className="chat-messages-container" ref={chatMessagesRef}>
           {
             messages.map((message) => {
               return (
