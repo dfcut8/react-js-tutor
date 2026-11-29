@@ -14,11 +14,34 @@
   <script src="https://unpkg.com/supersimpledev/babel.js"></script>
   <script type="text/babel">
 
-    function ChatInput() {
+    function ChatInput({ messages, setMessages }) {
+      const [inputText, setInputText] = React.useState('');
+
+      function handleInputOnChange(event) {
+        setInputText(event.target.value);
+      }
+
+      function handleButtonOnClick(event) {
+        setMessages([
+          ...messages,
+          {
+            id: crypto.randomUUID(),
+            text: inputText,
+            sender: 'user',
+          }
+        ]);
+      }
+
       return (
         <>
-          <input placeholder="Send a message to bot" size="30" />
-          <button>Send</button>
+          <input
+            placeholder="Send a message to bot"
+            size="30"
+            onChange={handleInputOnChange}
+          />
+          <button
+            onClick={handleButtonOnClick}
+          >Send</button>
         </>
       );
     }
@@ -37,47 +60,9 @@
       );
     }
 
-    function ChatMessages() {
-      // const [state, setstate] = useState();
-      const state = React.useState([
-        {
-          id: 1,
-          text: 'hello',
-          sender: 'user'
-        },
-        {
-          id: 2,
-          text: 'bye',
-          sender: 'robot'
-        },
-        {
-          id: 3,
-          text: 'what?',
-          sender: 'user'
-        },
-        {
-          id: 4,
-          text: 'that!',
-          sender: 'robot'
-        },
-      ]);
-
-      const messages = state[0];
-      const setMessages = state[1];
-
-      function sendMessage() {
-        setMessages([
-          ...messages,
-          {
-            id: crypto.randomUUID(),
-            text: 'test',
-            sender: 'user',
-          }
-        ]);
-      }
+    function ChatMessages({ messages }) {
       return (
         <>
-          <button onClick={sendMessage}>Send Message (tmp)</button>
           {
             messages.map((message) => {
               return (
@@ -94,10 +79,11 @@
     }
 
     function App() {
+      const [messages, setMessages] = React.useState([]);
       return (
         <>
-          <ChatInput />
-          <ChatMessages />
+          <ChatInput messages={messages} setMessages={setMessages} />
+          <ChatMessages messages={messages} />
         </>
       );
     }
