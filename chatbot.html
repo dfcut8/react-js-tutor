@@ -22,11 +22,20 @@
       );
     }
 
-    function ChatMessage({ message }) {
+    function ChatMessage({ message, sender }) {
+      const image = `./public/${sender}.png`
+      if (sender === 'robot') {
+        return (
+          <div>
+            <img src={image} width="50px" />
+            {message}
+          </div>
+        );
+      }
       return (
         <div>
           {message}
-          <img src="./public/robot.png" width="50px" />
+          <img src={image} width="50px" />
         </div>
       );
     }
@@ -34,9 +43,10 @@
     const app = (
       <>
         <ChatInput />
-        <ChatMessage message="hello" />
-        <ChatMessage message="buy" />
-        <ChatMessage message="what?" />
+        <ChatMessage message="hello" sender="user" />
+        <ChatMessage message="bye" sender="robot" />
+        <ChatMessage message="what?" sender="user" />
+        <ChatMessage message="that!" sender="robot" />
       </>
     );
     const container = document.querySelector('.js-container');
