@@ -13,6 +13,7 @@
 
   <script src="https://unpkg.com/supersimpledev/babel.js"></script>
   <script type="text/babel">
+
     function ChatInput() {
       return (
         <>
@@ -37,7 +38,8 @@
     }
 
     function ChatMessages() {
-      const messages = [
+      // const [state, setstate] = useState();
+      const state = React.useState([
         {
           id: 1,
           text: 'hello',
@@ -58,11 +60,24 @@
           text: 'that!',
           sender: 'robot'
         },
-      ];
+      ]);
 
+      const messages = state[0];
+      const setMessages = state[1];
+
+      function sendMessage() {
+        setMessages([
+          ...messages,
+          {
+            id: crypto.randomUUID(),
+            text: 'test',
+            sender: 'user',
+          }
+        ]);
+      }
       return (
         <>
-          <ChatInput />
+          <button onClick={sendMessage}>Send Message (tmp)</button>
           {
             messages.map((message) => {
               return (
@@ -79,8 +94,6 @@
     }
 
     function App() {
-
-
       return (
         <>
           <ChatInput />
