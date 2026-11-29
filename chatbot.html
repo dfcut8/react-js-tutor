@@ -20,6 +20,17 @@
       cursor: pointer;
     }
 
+    .send-button-red {
+      background-color: red;
+      color: white;
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
     .chat-input {
       padding: 12px 15px;
       border-radius: 10px;
@@ -93,7 +104,7 @@
       );
     }
 
-    function ChatInput({ onSend }) {
+    function ChatInput({ onSend, isLoading }) {
       const [inputText, setInputText] = React.useState('');
 
       function handleInputOnChange(event) {
@@ -115,7 +126,8 @@
           />
           <button
             onClick={handleButtonOnClick}
-            className="send-button"
+            className={isLoading ? 'send-button-red' : 'send-button'}
+            disabled={isLoading}
           >Send</button>
         </div>
       );
@@ -168,6 +180,7 @@
 
     function App() {
       const [messages, setMessages] = React.useState([]);
+      const [isLoading, setIsLoading] = React.useState(false);
 
       // read more about about 'functional state update'
       async function handleOnSend(text) {
@@ -195,7 +208,9 @@
             sender: 'robot',
           }
         ])
+        setIsLoading(true);
         const response = await Chatbot.getResponseAsync(text);
+        setIsLoading(false);
         setMessages(previous => {
           const temp = [...previous];
           temp.pop();
@@ -213,7 +228,7 @@
         <div className="app-container">
 
           <ChatMessages messages={messages} />
-          <ChatInput onSend={handleOnSend} />
+          <ChatInput onSend={handleOnSend} isLoading={isLoading} />
           <MessageCount messages={messages} />
         </div>
       );
