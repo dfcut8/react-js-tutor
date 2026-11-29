@@ -25,9 +25,13 @@
     function ChatMessage({ message, sender }) {
       return (
         <div>
-          {sender === 'robot' && <img src="./public/robot.png" width="50px" />}
+          {sender === 'robot' && (
+            <img src="./public/robot.png" width="50px" />
+          )}
           {message}
-          {sender !== 'robot' && <img src="./public/user.png" width="50px" />}
+          {sender !== 'robot' && (
+            <img src="./public/user.png" width="50px" />
+          )}
         </div>
       );
     }
