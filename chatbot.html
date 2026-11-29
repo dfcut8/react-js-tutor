@@ -23,19 +23,11 @@
     }
 
     function ChatMessage({ message, sender }) {
-      const image = `./public/${sender}.png`
-      if (sender === 'robot') {
-        return (
-          <div>
-            <img src={image} width="50px" />
-            {message}
-          </div>
-        );
-      }
       return (
         <div>
+          {sender === 'robot' && <img src="./public/robot.png" width="50px" />}
           {message}
-          <img src={image} width="50px" />
+          {sender !== 'robot' && <img src="./public/user.png" width="50px" />}
         </div>
       );
     }
