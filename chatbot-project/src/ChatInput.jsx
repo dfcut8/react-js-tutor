@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './ChatInput.css';
 
 function ChatInput({ onSend, isLoading }) {
   const [inputText, setInputText] = useState('');

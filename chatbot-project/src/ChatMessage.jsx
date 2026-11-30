@@ -1,6 +1,7 @@
 import LoadingGif from './assets/loading-spinner.gif';
 import RobotImg from './assets/robot.png';
 import UserImg from './assets/user.png';
+import './ChatMessage.css';
 
 function ChatMessage({ text, sender }) {
   return (
