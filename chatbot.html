@@ -145,7 +145,14 @@
           {sender === 'robot' && (
             <img src="./public/robot.png" className="chat-message-profile" />
           )}
-          <div className="chat-message-text">{text}</div>
+          <div className="chat-message-text">
+            {text !== 'loading...'
+              ? text
+              : <img
+                className="chat-message-profile"
+                src="./public/loading-spinner.gif"
+              />}
+          </div>
           {sender !== 'robot' && (
             <img src="./public/user.png" className="chat-message-profile" />
           )}
