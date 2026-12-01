@@ -1,4 +1,4 @@
-import { displayMoney } from "../scripts/utils/money";
+import { displayMoney } from "../utils/money";
 
 function Product({ key, name, image, rating, priceCents }) {
   const imagePath = `images/ratings/rating-${rating.stars * 10}.png`;
