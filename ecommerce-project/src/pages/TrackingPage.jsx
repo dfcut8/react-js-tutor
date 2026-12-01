@@ -1,3 +1,4 @@
+import Header from '../components/Header'
 import './header.css'
 import './TrackingPage.css'
 
@@ -5,6 +6,8 @@ function TrackingPage() {
   return (
     <>
       <title>Tracking</title>
+
+      <Header />
 
       <div class="header">
         <div class="left-section">
@@ -30,7 +33,7 @@ function TrackingPage() {
             <span class="orders-text">Orders</span>
           </a>
 
-          <a class="cart-link header-link" href="checkout.html">
+          <a class="cart-link header-link" href="checkout">
             <img class="cart-icon" src="images/icons/cart-icon.png" />
             <div class="cart-quantity">3</div>
             <div class="cart-text">Cart</div>
