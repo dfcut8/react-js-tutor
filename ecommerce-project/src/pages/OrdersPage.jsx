@@ -1,6 +1,5 @@
 import Header from '../components/Header';
 import './OrdersPage.css';
-import './header.css';
 
 function OrdersPage() {
   return (
@@ -55,7 +54,7 @@ function OrdersPage() {
               </div>
 
               <div class="product-actions">
-                <a href="tracking.html">
+                <a href="tracking">
                   <button class="track-package-button button-secondary">
                     Track package
                   </button>
@@ -83,7 +82,7 @@ function OrdersPage() {
               </div>
 
               <div class="product-actions">
-                <a href="tracking.html">
+                <a href="tracking">
                   <button class="track-package-button button-secondary">
                     Track package
                   </button>
@@ -134,7 +133,7 @@ function OrdersPage() {
               </div>
 
               <div class="product-actions">
-                <a href="tracking.html">
+                <a href="tracking">
                   <button class="track-package-button button-secondary">
                     Track package
                   </button>
