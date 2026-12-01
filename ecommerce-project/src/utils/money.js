@@ -1,3 +1,4 @@
 export function displayMoney(amount) {
-  return (amount / 100).toFixed(2);
+  // could be a bug with rounding
+  return (Math.round(amount, 2) / 100).toFixed(2);
 }
