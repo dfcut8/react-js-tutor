@@ -1,7 +1,6 @@
 import { displayMoney } from "../utils/money";
 
 function Product({ key, name, image, rating, priceCents }) {
-  const imagePath = `images/ratings/rating-${rating.stars * 10}.png`;
   return (
     <div className="product-container">
       <div className="product-image-container">
@@ -18,7 +17,7 @@ function Product({ key, name, image, rating, priceCents }) {
       <div className="product-rating-container">
         <img
           className="product-rating-stars"
-          src={imagePath}
+          src={`images/ratings/rating-${rating.stars * 10}.png`}
         />
         <div className="product-rating-count link-primary">
           {rating.count}
