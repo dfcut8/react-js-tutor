@@ -1,21 +1,17 @@
-import { getProductById } from "../api/products";
-
 function CartItem({ item }) {
-  const product = getProductById(item.productId);
-  console.log(product);
   return (
     <div className="cart-item-container">
       <div className="delivery-date">Delivery date: Tuesday, June 21</div>
 
       <div className="cart-item-details-grid">
-        <img className="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+        <img className="product-image" src={item.product.image} />
 
         <div className="cart-item-details">
-          <div className="product-name">{product.name}</div>
-          <div className="product-price">$10.90</div>
+          <div className="product-name">{item.product.name}</div>
+          <div className="product-price">{item.product.priceCents}</div>
           <div className="product-quantity">
             <span>
-              Quantity: <span className="quantity-label">2</span>
+              Quantity: <span className="quantity-label">{item.quantity}</span>
             </span>
             <span className="update-quantity-link link-primary">Update</span>
             <span className="delete-quantity-link link-primary">Delete</span>
