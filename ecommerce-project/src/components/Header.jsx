@@ -1,7 +1,9 @@
 import { Link } from "react-router";
 import "./Header.css";
 
-function Header() {
+function Header({ cartItems }) {
+  const cartQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
+
   return (
     <>
       <div className="header">
@@ -27,7 +29,7 @@ function Header() {
 
           <Link className="cart-link header-link" to="/checkout">
             <img className="cart-icon" src="images/icons/cart-icon.png" />
-            <div className="cart-quantity">3</div>
+            <div className="cart-quantity">{cartQuantity}</div>
             <div className="cart-text">Cart</div>
           </Link>
         </div>
