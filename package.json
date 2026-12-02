@@ -1,0 +1,11 @@
+{
+  "name": "react-js-tutor",
+  "private": true,
+  "scripts": {
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check ."
+  },
+  "devDependencies": {
+    "oxfmt": "^0.81.0"
+  }
+}
