@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import Header from '../components/Header';
-import Product from '../components/Product';
+import { useEffect, useState } from "react";
+import Header from "../components/Header";
+import Product from "../components/Product";
 
-import { getProducts } from '../api/products';
-import './HomePage.css';
+import { getProducts } from "../api/products";
+import "./HomePage.css";
 
 function HomePage() {
   const [products, setProducts] = useState([]);
@@ -18,16 +18,13 @@ function HomePage() {
 
       <div className="home-page">
         <div className="products-grid">
-          {products.map(p => {
-            return <Product
-              key={p.id}
-              product={p}
-            />;
+          {products.map((p) => {
+            return <Product key={p.id} product={p} />;
           })}
         </div>
       </div>
     </>
-  )
+  );
 }
 
-export default HomePage
+export default HomePage;

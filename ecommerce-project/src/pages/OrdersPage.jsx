@@ -1,6 +1,6 @@
-import { Link } from 'react-router';
-import Header from '../components/Header';
-import './OrdersPage.css';
+import { Link } from "react-router";
+import Header from "../components/Header";
+import "./OrdersPage.css";
 
 function OrdersPage() {
   return (
@@ -14,7 +14,6 @@ function OrdersPage() {
 
         <div className="orders-grid">
           <div className="order-container">
-
             <div className="order-header">
               <div className="order-header-left-section">
                 <div className="order-date">
@@ -39,15 +38,9 @@ function OrdersPage() {
               </div>
 
               <div className="product-details">
-                <div className="product-name">
-                  Black and Gray Athletic Cotton Socks - 6 Pairs
-                </div>
-                <div className="product-delivery-date">
-                  Arriving on: August 15
-                </div>
-                <div className="product-quantity">
-                  Quantity: 1
-                </div>
+                <div className="product-name">Black and Gray Athletic Cotton Socks - 6 Pairs</div>
+                <div className="product-delivery-date">Arriving on: August 15</div>
+                <div className="product-quantity">Quantity: 1</div>
                 <button className="buy-again-button button-primary">
                   <img className="buy-again-icon" src="images/icons/buy-again.png" />
                   <span className="buy-again-message">Add to Cart</span>
@@ -56,9 +49,7 @@ function OrdersPage() {
 
               <div className="product-actions">
                 <Link to="/tracking">
-                  <button className="track-package-button button-secondary">
-                    Track package
-                  </button>
+                  <button className="track-package-button button-secondary">Track package</button>
                 </Link>
               </div>
 
@@ -67,15 +58,9 @@ function OrdersPage() {
               </div>
 
               <div className="product-details">
-                <div className="product-name">
-                  Adults Plain Cotton T-Shirt - 2 Pack
-                </div>
-                <div className="product-delivery-date">
-                  Arriving on: August 19
-                </div>
-                <div className="product-quantity">
-                  Quantity: 2
-                </div>
+                <div className="product-name">Adults Plain Cotton T-Shirt - 2 Pack</div>
+                <div className="product-delivery-date">Arriving on: August 19</div>
+                <div className="product-quantity">Quantity: 2</div>
                 <button className="buy-again-button button-primary">
                   <img className="buy-again-icon" src="images/icons/buy-again.png" />
                   <span className="buy-again-message">Add to Cart</span>
@@ -84,16 +69,13 @@ function OrdersPage() {
 
               <div className="product-actions">
                 <Link to="/tracking">
-                  <button className="track-package-button button-secondary">
-                    Track package
-                  </button>
+                  <button className="track-package-button button-secondary">Track package</button>
                 </Link>
               </div>
             </div>
           </div>
 
           <div className="order-container">
-
             <div className="order-header">
               <div className="order-header-left-section">
                 <div className="order-date">
@@ -118,15 +100,9 @@ function OrdersPage() {
               </div>
 
               <div className="product-details">
-                <div className="product-name">
-                  Intermediate Size Basketball
-                </div>
-                <div className="product-delivery-date">
-                  Arriving on: June 17
-                </div>
-                <div className="product-quantity">
-                  Quantity: 2
-                </div>
+                <div className="product-name">Intermediate Size Basketball</div>
+                <div className="product-delivery-date">Arriving on: June 17</div>
+                <div className="product-quantity">Quantity: 2</div>
                 <button className="buy-again-button button-primary">
                   <img className="buy-again-icon" src="images/icons/buy-again.png" />
                   <span className="buy-again-message">Add to Cart</span>
@@ -135,9 +111,7 @@ function OrdersPage() {
 
               <div className="product-actions">
                 <Link to="tracking">
-                  <button className="track-package-button button-secondary">
-                    Track package
-                  </button>
+                  <button className="track-package-button button-secondary">Track package</button>
                 </Link>
               </div>
             </div>
@@ -145,7 +119,7 @@ function OrdersPage() {
         </div>
       </div>
     </>
-  )
+  );
 }
 
-export default OrdersPage
+export default OrdersPage;

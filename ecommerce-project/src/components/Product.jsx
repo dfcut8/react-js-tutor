@@ -5,29 +5,20 @@ function Product({ product }) {
   return (
     <div className="product-container">
       <div className="product-image-container">
-        <img
-          className="product-image"
-          src={image}
-        />
+        <img className="product-image" src={image} />
       </div>
 
-      <div className="product-name limit-text-to-2-lines">
-        {name}
-      </div>
+      <div className="product-name limit-text-to-2-lines">{name}</div>
 
       <div className="product-rating-container">
         <img
           className="product-rating-stars"
           src={`images/ratings/rating-${rating.stars * 10}.png`}
         />
-        <div className="product-rating-count link-primary">
-          {rating.count}
-        </div>
+        <div className="product-rating-count link-primary">{rating.count}</div>
       </div>
 
-      <div className="product-price">
-        ${displayMoney(priceCents)}
-      </div>
+      <div className="product-price">${displayMoney(priceCents)}</div>
 
       <div className="product-quantity-container">
         <select>
@@ -51,13 +42,11 @@ function Product({ product }) {
         Added
       </div>
 
-      <button
-        className="add-to-cart-button button-primary"
-        data-product-id={id}>
+      <button className="add-to-cart-button button-primary" data-product-id={id}>
         Add to Cart
       </button>
     </div>
-  )
+  );
 }
 
-export default Product
+export default Product;

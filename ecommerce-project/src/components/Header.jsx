@@ -1,5 +1,5 @@
-import { Link } from "react-router"
-import './Header.css'
+import { Link } from "react-router";
+import "./Header.css";
 
 function Header() {
   return (
@@ -22,7 +22,6 @@ function Header() {
 
         <div className="right-section">
           <Link className="orders-link header-link" to="/orders">
-
             <span className="orders-text">Orders</span>
           </Link>
 
@@ -34,7 +33,7 @@ function Header() {
         </div>
       </div>
     </>
-  )
+  );
 }
 
-export default Header
+export default Header;
