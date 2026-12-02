@@ -8,7 +8,10 @@ import "./HomePage.css";
 function HomePage() {
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    (async () => setProducts(await getProducts()))();
+    (async () => {
+      setProducts(await getProducts());
+      console.log("HomePage: successfully loaded products");
+    })().catch(console.error);
   }, []);
   return (
     <>
