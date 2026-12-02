@@ -1,10 +1,19 @@
+import { useEffect, useState } from 'react';
 import Header from '../components/Header';
 import Product from '../components/Product';
-import Products from '../data/products';
 
+import { getProducts } from '../api/products';
 import './HomePage.css';
 
 function HomePage() {
+  const [products, setProducts] = useState([]);
+  useEffect(() => {
+    // async function loadProducts() {
+    //   setProducts(await getProducts());
+    // }
+    // loadProducts();
+    (async () => setProducts(await getProducts()))();
+  }, []);
   return (
     <>
       <title>E-Commerce Project</title>
@@ -13,7 +22,7 @@ function HomePage() {
 
       <div className="home-page">
         <div className="products-grid">
-          {Products.map(p => {
+          {products.map(p => {
             return <Product
               key={p.id}
               name={p.name}
@@ -27,5 +36,4 @@ function HomePage() {
     </>
   )
 }
-
 export default HomePage
