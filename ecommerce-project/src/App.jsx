@@ -1,21 +1,30 @@
-import { Route, Routes } from 'react-router'
-import './App.css'
-import CheckoutPage from './pages/CheckoutPage'
-import HomePage from './pages/HomePage'
-import OrdersPage from './pages/OrdersPage'
-import TrackingPage from './pages/TrackingPage'
+import { useEffect, useState } from "react";
+import { Route, Routes } from "react-router";
+import { getCartItems } from "./api/cart";
+import "./App.css";
+import CheckoutPage from "./pages/CheckoutPage";
+import HomePage from "./pages/HomePage";
+import OrdersPage from "./pages/OrdersPage";
+import TrackingPage from "./pages/TrackingPage";
 
 function App() {
+  const [cartItems, setCartItems] = useState([]);
+
+  useEffect(() => {
+    (async () => {
+      setCartItems(await getCartItems());
+      console.log("HomePage: successfully loaded cart items");
+    })().catch(console.error);
+  }, []);
 
   return (
     <Routes>
-      <Route index element={<HomePage />} />
-      <Route path="checkout" element={<CheckoutPage />} />
-      <Route path="orders" element={<OrdersPage />} />
+      <Route index element={<HomePage cartItems={cartItems} />} />
+      <Route path="checkout" element={<CheckoutPage cartItems={cartItems} />} />
+      <Route path="orders" element={<OrdersPage cartItems={cartItems} />} />
       <Route path="tracking" element={<TrackingPage />} />
     </Routes>
-
-  )
+  );
 }
 
-export default App
+export default App;
