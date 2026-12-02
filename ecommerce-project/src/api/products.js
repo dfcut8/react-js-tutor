@@ -13,5 +13,6 @@ export async function getProducts() {
   } catch {
     console.log(`unexpected error happened during fetching products from backend. url=${productsUrl}`);
   }
+  console.log('products successfully loaded from backend.')
   return products;
 }

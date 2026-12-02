@@ -1,6 +1,7 @@
 import { displayMoney } from "../utils/money";
 
-function Product({ key, name, image, rating, priceCents }) {
+function Product({ product }) {
+  const { id, name, image, rating, priceCents } = product;
   return (
     <div className="product-container">
       <div className="product-image-container">
@@ -52,7 +53,7 @@ function Product({ key, name, image, rating, priceCents }) {
 
       <button
         className="add-to-cart-button button-primary"
-        data-product-id={key}>
+        data-product-id={id}>
         Add to Cart
       </button>
     </div>

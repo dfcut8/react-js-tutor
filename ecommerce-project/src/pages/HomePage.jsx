@@ -8,10 +8,6 @@ import './HomePage.css';
 function HomePage() {
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    // async function loadProducts() {
-    //   setProducts(await getProducts());
-    // }
-    // loadProducts();
     (async () => setProducts(await getProducts()))();
   }, []);
   return (
@@ -25,10 +21,7 @@ function HomePage() {
           {products.map(p => {
             return <Product
               key={p.id}
-              name={p.name}
-              image={p.image}
-              rating={p.rating}
-              priceCents={p.priceCents}
+              product={p}
             />;
           })}
         </div>
