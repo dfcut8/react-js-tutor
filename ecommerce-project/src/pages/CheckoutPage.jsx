@@ -10,7 +10,7 @@ function CheckoutPage({ cartItems }) {
   useEffect(() => {
     (async () => {
       setDeliveryOptions(await getDeliveryOptions());
-      console.log("delivery options loaded successfully");
+      console.log("CheckoutPage: delivery options loaded successfully");
     })();
   }, []);
   return (

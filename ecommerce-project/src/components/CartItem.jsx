@@ -1,5 +1,8 @@
+import dayjs from "dayjs";
+import DeliveryOption from "./DeliveryOption";
+
 function CartItem({ item, deliveryOptions }) {
-  console.log(deliveryOptions);
+  const now = dayjs();
   return (
     <div className="cart-item-container">
       <div className="delivery-date">Delivery date: Tuesday, June 21</div>
@@ -21,35 +24,9 @@ function CartItem({ item, deliveryOptions }) {
 
         <div className="delivery-options">
           <div className="delivery-options-title">Choose a delivery option:</div>
-          {deliveryOptions.map((x) => {
-            return <div key={x.id}>option</div>;
+          {deliveryOptions.map((delop) => {
+            return <DeliveryOption key={delop.id} delop={delop} now={now} />;
           })}
-          <div className="delivery-option">
-            <input
-              type="radio"
-              defaultChecked
-              className="delivery-option-input"
-              name="delivery-option-1"
-            />
-            <div>
-              <div className="delivery-option-date">Tuesday, June 21</div>
-              <div className="delivery-option-price">FREE Shipping</div>
-            </div>
-          </div>
-          <div className="delivery-option">
-            <input type="radio" className="delivery-option-input" name="delivery-option-1" />
-            <div>
-              <div className="delivery-option-date">Wednesday, June 15</div>
-              <div className="delivery-option-price">$4.99 - Shipping</div>
-            </div>
-          </div>
-          <div className="delivery-option">
-            <input type="radio" className="delivery-option-input" name="delivery-option-1" />
-            <div>
-              <div className="delivery-option-date">Monday, June 13</div>
-              <div className="delivery-option-price">$9.99 - Shipping</div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
