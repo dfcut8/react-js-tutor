@@ -46,6 +46,7 @@ function Product({ product, cartItemsRefresh: refreshCartItems }) {
       <button
         className="add-to-cart-button button-primary"
         data-product-id={id}
+        data-testid="add-to-cart-button"
         onClick={async () => {
           await addItemToCart({
             productId: product.id,

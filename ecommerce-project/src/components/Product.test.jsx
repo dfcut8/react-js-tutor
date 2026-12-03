@@ -2,6 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, vi } from "vitest";
 import Product from "./Product";
 
+// vi.mock("axios");
+// vi.mock("axios-retry");
+
 describe("Product", () => {
   const product = {
     id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
@@ -21,4 +24,12 @@ describe("Product", () => {
     render(<Product product={product} cartItemsRefresh={cartItemsRefresh} />);
     expect(screen.getByText("Intermediate Size Basketball")).toBeInTheDocument();
   });
+
+  // it("adds product to cart", async () => {
+  //   render(<Product product={product} cartItemsRefresh={cartItemsRefresh} />);
+  //   const user = userEvent.setup();
+  //   const addButton = screen.getByTestId("add-to-cart-button");
+  //   await user.click(addButton);
+  //   expect(axios.post).toHaveBeenCalled();
+  // });
 });
