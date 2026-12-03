@@ -25,7 +25,7 @@ function CartItem({ item, deliveryOptions }) {
         <div className="delivery-options">
           <div className="delivery-options-title">Choose a delivery option:</div>
           {deliveryOptions.map((delop) => {
-            return <DeliveryOption key={delop.id} delop={delop} now={now} />;
+            return <DeliveryOption key={delop.id} delop={delop} now={now} item={item} />;
           })}
         </div>
       </div>

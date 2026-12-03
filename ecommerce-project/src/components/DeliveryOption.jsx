@@ -1,14 +1,13 @@
 import { displayMoney } from "../utils/money";
 
-function DeliveryOption({ delop, now }) {
-  console.log(now);
+function DeliveryOption({ delop, now, item }) {
   return (
     <div className="delivery-option">
       <input
         type="radio"
-        defaultChecked
+        defaultChecked={delop.id === item.deliveryOptionId}
         className="delivery-option-input"
-        name={`delivery-option-${delop.id}`}
+        name={`delivery-option-${item.product.id}`}
       />
       <div>
         <div className="delivery-option-date">
