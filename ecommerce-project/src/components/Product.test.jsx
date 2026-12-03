@@ -1,8 +1,24 @@
-import { describe, it } from "vitest";
-import { Product } from "./Product";
+import { render, screen } from "@testing-library/react";
+import { describe, it, vi } from "vitest";
+import Product from "./Product";
 
 describe("Product", () => {
+  const product = {
+    id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+    image: "images/products/intermediate-composite-basketball.jpg",
+    name: "Intermediate Size Basketball",
+    rating: {
+      stars: 4,
+      count: 127,
+    },
+    priceCents: 2095,
+    keywords: ["sports", "basketballs"],
+  };
+
+  const cartItemsRefresh = vi.fn();
+
   it("displays the product details correctly", () => {
-    Product.test();
+    render(<Product product={product} cartItemsRefresh={cartItemsRefresh} />);
+    expect(screen.getByText("Intermediate Size Basketball")).toBeInTheDocument();
   });
 });
