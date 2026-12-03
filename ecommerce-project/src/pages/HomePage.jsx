@@ -5,7 +5,7 @@ import Product from "../components/Product";
 import { getProducts } from "../api/products";
 import "./HomePage.css";
 
-function HomePage({ cartItems }) {
+function HomePage({ cartItems, refreshCartItems }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ function HomePage({ cartItems }) {
       <div className="home-page">
         <div className="products-grid">
           {products.map((p) => {
-            return <Product key={p.id} product={p} />;
+            return <Product key={p.id} product={p} refreshCartItems={refreshCartItems} />;
           })}
         </div>
       </div>

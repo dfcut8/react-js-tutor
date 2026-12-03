@@ -1,6 +1,7 @@
+import { addItemToCart } from "../api/cart";
 import { displayMoney } from "../utils/money";
 
-function Product({ product }) {
+function Product({ product, cartItemsRefresh: refreshCartItems }) {
   const { id, name, image, rating, priceCents } = product;
   return (
     <div className="product-container">
@@ -42,7 +43,17 @@ function Product({ product }) {
         Added
       </div>
 
-      <button className="add-to-cart-button button-primary" data-product-id={id}>
+      <button
+        className="add-to-cart-button button-primary"
+        data-product-id={id}
+        onClick={async () => {
+          await addItemToCart({
+            productId: product.id,
+            quantity: 1,
+          });
+          await refreshCartItems();
+        }}
+      >
         Add to Cart
       </button>
     </div>

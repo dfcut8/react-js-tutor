@@ -17,9 +17,17 @@ function App() {
     })().catch(console.error);
   }, []);
 
+  async function refreshCartItems() {
+    setCartItems(await getCartItems());
+    console.log("HomePage: successfully refreshed cart items");
+  }
+
   return (
     <Routes>
-      <Route index element={<HomePage cartItems={cartItems} />} />
+      <Route
+        index
+        element={<HomePage cartItems={cartItems} refreshCartItems={refreshCartItems} />}
+      />
       <Route path="checkout" element={<CheckoutPage cartItems={cartItems} />} />
       <Route path="orders" element={<OrdersPage cartItems={cartItems} />} />
       <Route path="tracking" element={<TrackingPage />} />
