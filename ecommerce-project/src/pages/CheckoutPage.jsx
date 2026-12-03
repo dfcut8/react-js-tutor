@@ -1,25 +1,32 @@
+import { useEffect, useState } from "react";
+import { getDeliveryOptions } from "../api/deliveryOptions";
 import CartItem from "../components/CartItem";
 import Header from "../components/Header";
 import "./CheckoutPage.css";
 import "./checkout-header.css";
 
 function CheckoutPage({ cartItems }) {
+  const [deliveryOptions, setDeliveryOptions] = useState([]);
+  useEffect(() => {
+    (async () => {
+      setDeliveryOptions(await getDeliveryOptions());
+      console.log("delivery options loaded successfully");
+    })();
+  }, []);
   return (
     <>
       <title>Checkout</title>
 
       <Header cartItems={cartItems} />
-
       <div className="checkout-page">
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
           <div className="order-summary">
             {cartItems.map((i) => {
-              return <CartItem key={i.id} item={i} />;
+              return <CartItem key={i.id} item={i} deliveryOptions={deliveryOptions} />;
             })}
           </div>
-
           <div className="payment-summary">
             <div className="payment-summary-title">Payment Summary</div>
 

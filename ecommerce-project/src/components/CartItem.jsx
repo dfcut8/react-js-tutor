@@ -1,4 +1,5 @@
-function CartItem({ item }) {
+function CartItem({ item, deliveryOptions }) {
+  console.log(deliveryOptions);
   return (
     <div className="cart-item-container">
       <div className="delivery-date">Delivery date: Tuesday, June 21</div>
@@ -20,6 +21,9 @@ function CartItem({ item }) {
 
         <div className="delivery-options">
           <div className="delivery-options-title">Choose a delivery option:</div>
+          {deliveryOptions.map((x) => {
+            return <div key={x.id}>option</div>;
+          })}
           <div className="delivery-option">
             <input
               type="radio"
