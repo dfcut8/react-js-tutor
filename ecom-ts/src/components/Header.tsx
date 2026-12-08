@@ -1,7 +1,11 @@
 import { Link } from "react-router";
 import "./Header.css";
 
-function Header({ cartItems }) {
+type HeaderProps = {
+  cartItems: { quantity: number }[];
+};
+
+function Header({ cartItems }: HeaderProps) {
   const cartQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
 
   return (
