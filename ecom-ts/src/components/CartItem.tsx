@@ -1,7 +1,23 @@
 import dayjs from "dayjs";
-import DeliveryOption from "./DeliveryOption";
+import DeliveryOption, { type DeliveryOptionData } from "./DeliveryOption";
 
-function CartItem({ item, deliveryOptions }) {
+export type CartItemData = {
+  deliveryOptionId: string;
+  product: {
+    id: string;
+    image: string;
+    name: string;
+    priceCents: number;
+  };
+  quantity: number;
+};
+
+type CartItemProps = {
+  item: CartItemData;
+  deliveryOptions: DeliveryOptionData[];
+};
+
+function CartItem({ item, deliveryOptions }: CartItemProps) {
   const now = dayjs();
   return (
     <div className="cart-item-container">
