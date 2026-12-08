@@ -2,17 +2,17 @@ import type { Dayjs } from "dayjs";
 import { displayMoney } from "../utils/money";
 import type { CartItemData } from "./CartItem";
 
-export type DeliveryOptionData = {
+export interface DeliveryOptionData {
   id: string;
   deliveryDays: number;
   priceCents: number;
-};
+}
 
-type DeliveryOptionProps = {
+interface DeliveryOptionProps {
   delop: DeliveryOptionData;
   now: Dayjs;
   item: CartItemData;
-};
+}
 
 function DeliveryOption({ delop, now, item }: DeliveryOptionProps) {
   return (
