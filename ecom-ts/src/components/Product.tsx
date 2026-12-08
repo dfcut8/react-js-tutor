@@ -1,7 +1,21 @@
 import { addItemToCart } from "../api/cart";
 import { displayMoney } from "../utils/money";
 
-function Product({ product, cartItemsRefresh: refreshCartItems }) {
+type ProductProps = {
+  product: {
+    id: string;
+    name: string;
+    image: string;
+    rating: {
+      stars: number;
+      count: number;
+    };
+    priceCents: number;
+  };
+  cartItemsRefresh: () => void | Promise<void>;
+};
+
+function Product({ product, cartItemsRefresh: refreshCartItems }: ProductProps) {
   const { id, name, image, rating, priceCents } = product;
   return (
     <div className="product-container">

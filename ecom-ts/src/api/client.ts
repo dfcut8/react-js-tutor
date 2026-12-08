@@ -21,8 +21,9 @@ axiosRetry(client, {
 
     return (
       !axios.isCancel(error) &&
+      method !== undefined &&
       retryableMethods.includes(method) &&
-      (!error.response || retryableStatuses.includes(status))
+      (!error.response || (status !== undefined && retryableStatuses.includes(status)))
     );
   },
 
